@@ -45,6 +45,10 @@ jobs:
         run: docker compose exec -T airflow-scheduler python -m tests.acceptance.acceptance
       - name: Benchmark (full load, incremental load, query latency, backfill and recovery)
         run: docker compose exec -T airflow-scheduler python -m benchmarks.run --orders "${{ github.event.inputs.benchmark_orders || '10000' }}" --seed 42
+      - name: Setup Python for screenshot capture
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Capture Airflow and dashboard screenshots
         run: |
           python -m pip install --quiet playwright==1.49.0
