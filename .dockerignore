@@ -1,0 +1,9 @@
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+evidence
+dbt/target
+dbt/logs
+docs/screenshots

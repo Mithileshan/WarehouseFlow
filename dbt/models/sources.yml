@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Source-aligned raw layer loaded by the idempotent batch loader."
+    loaded_at_field: ingested_at
+    freshness:
+      warn_after: {count: 2, period: hour}
+      error_after: {count: 24, period: hour}
+    tables:
+      - name: raw_regions
+      - name: raw_stores
+      - name: raw_customers
+      - name: raw_products
+      - name: raw_orders
+      - name: raw_order_items
+      - name: raw_payments
+      - name: raw_returns

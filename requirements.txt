@@ -1,0 +1,6 @@
+dbt-core==1.9.2
+dbt-postgres==1.9.1
+psycopg2-binary==2.9.10
+pandas==2.2.3
+pytest==8.3.4
+requests==2.32.3

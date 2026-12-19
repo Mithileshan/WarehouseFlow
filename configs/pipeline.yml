@@ -1,0 +1,20 @@
+defaults:
+  seed: 42
+  watermark_lookback_days: 0  # incremental models use ingested_at high-water mark
+profiles:
+  initial:
+    batch_id: initial-001
+    seed: 42
+    orders: 40
+  incremental:
+    batch_id: incremental-002
+    seed: 43
+    new_orders: 20
+  benchmark:
+    batch_id: bench-001
+    seed: 42
+    orders: 10000
+  benchmark_incremental:
+    batch_id: bench-002
+    seed: 42
+    new_orders: 1000
