@@ -7,7 +7,7 @@ x-airflow-env: &airflow-env
   AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "False"
   AIRFLOW__WEBSERVER__SECRET_KEY: warehouseflow-local-demo-secret-key
   AIRFLOW_ADMIN_USER: admin
-  AIRFLOW_ADMIN_PASSWORD: admin
+  AIRFLOW_ADMIN_PASSWORD: warehouse-admin-2026
   DB_HOST: db
   DB_PORT: "5432"
   DB_NAME: warehouse
