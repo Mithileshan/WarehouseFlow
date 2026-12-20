@@ -18,9 +18,11 @@ reference calculator. Work happens inside the Airflow container against the Post
 ## Measured result
 
 Environment: GitHub-hosted Docker Compose runner, Linux x86_64, 4 CPUs, 15,982 MB RAM, Python 3.11.11,
-PostgreSQL 17.12, dbt-core 1.9.2/dbt-postgres 1.9.1, 1 repetition. Code commit
-`08351c15e10168efd714218bf1bcf74bf86cefa4`; JSON `environment.commit` reads `unknown` because `SOURCE_COMMIT`
-was not forwarded into the container during that run (fixed in compose afterwards).
+PostgreSQL 17.12, dbt-core 1.9.2/dbt-postgres 1.9.1, 1 repetition. Evidence measured at code commit
+`08351c15e10168efd714218bf1bcf74bf86cefa4` (CI run 50563049869); JSON `environment.commit` reads `unknown`
+because `SOURCE_COMMIT` was not forwarded into the container during that run (fixed in compose afterwards). A
+later commit only set dbt `threads: 1` after a CI deadlock between concurrent staging view replacements; the
+latest verified commit/run is in the final portfolio verification report.
 
 | Measurement | Result |
 | --- | --- |

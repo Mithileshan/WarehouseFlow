@@ -7,8 +7,11 @@ incremental delete+insert facts and eight analytical marts, then tests and recon
 synthetic.
 
 **Status:** Implemented and verified on GitHub-hosted CI with real PostgreSQL, Airflow, dbt and Streamlit.
-Latest code commit verified: `08351c15e10168efd714218bf1bcf74bf86cefa4` (CI run 50563049869 success).
-The documentation commit that follows adds no pipeline logic; CI re-runs on it.
+Acceptance, benchmark and screenshot evidence was collected at code commit
+`08351c15e10168efd714218bf1bcf74bf86cefa4` (CI run 50563049869 success). A follow-up commit sets dbt
+`threads: 1` after one CI run hit a PostgreSQL deadlock between concurrent `CREATE OR REPLACE VIEW` statements;
+the latest verified commit and run are recorded in the parent portfolio final verification report. All pipeline
+logic and results are otherwise unchanged.
 
 ## Business problem
 

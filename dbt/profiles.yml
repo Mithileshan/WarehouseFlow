@@ -9,4 +9,4 @@ warehouseflow:
       password: "{{ env_var('DB_PASSWORD', 'warehouse') }}"
       dbname: "{{ env_var('DB_NAME', 'warehouse') }}"
       schema: marts
-      threads: 2
+      threads: 1

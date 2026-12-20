@@ -6,7 +6,10 @@ GitHub Actions `ubuntu-latest` (4 CPUs, 15,982 MB RAM reported inside container)
 `postgres:17-alpine`, custom Airflow image (`apache/airflow:2.10.5-python3.11` plus dbt-core 1.9.2,
 dbt-postgres 1.9.1, psycopg2-binary 2.9.10, pytest 8.3.4, requests 2.32.3) and Streamlit dashboard image.
 Local Docker is unavailable on the Windows development machine; all stack verification runs in GitHub-hosted CI.
-Verified code commit: `08351c15e10168efd714218bf1bcf74bf86cefa4`, CI run 50563049869 success.
+Acceptance/benchmark/screenshot evidence was collected at code commit
+`08351c15e10168efd714218bf1bcf74bf86cefa4`, CI run 50563049869 success. A later commit set dbt `threads: 1`
+after one CI run hit a PostgreSQL deadlock between concurrent staging `CREATE OR REPLACE VIEW` statements; the
+final verified commit and run are recorded in `PORTFOLIO_NINE_PROJECT_FINAL_VERIFICATION.md`.
 
 ## CI workflow (`.github/workflows/ci.yml`)
 

@@ -69,3 +69,6 @@ appear in Airflow.
 - **Why dbt snapshot for SCD2:** native dbt `timestamp` strategy maintained by dbt rather than hand-written merge.
 - **Why `path:models/marts` selector:** directory-name selectors matched staging/intermediate folders, but the
   path selector for nested marts requires the full project-relative path prefix.
+- **Why dbt `threads: 1`:** a CI run hit a PostgreSQL deadlock (`deadlock detected`) between concurrent dbt
+  threads replacing staging views (`stg_products` vs `stg_regions`). Setting `threads: 1` in `dbt/profiles.yml`
+  serializes model DDL and removes the race; the small warehouse size does not need parallelism.

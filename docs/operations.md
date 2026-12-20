@@ -55,6 +55,7 @@ python scripts/screenshot.py   # host, playwright==1.49.0
 | Benchmark `assert_fact_orders_match_staging` fails | benchmark incremental customer window vs late order | new customer c201 must be valid before the Jan 20 late order (updated_at BASE); ensure no conflicting duplicate order rows in batch |
 | Raw replay duplicates | `load_batch` batch existence check | replay skips existing `batch_id`; verify `raw_load_stats` |
 | dbt incremental rerun stale | watermark `ingested_at` | rows loaded in a new transaction have newer ingested_at; replay of same batch does not reload raw rows, so rerun uses existing data |
+| dbt `deadlock detected` on staging views | concurrent `CREATE OR REPLACE VIEW` threads | keep `threads: 1` in `dbt/profiles.yml`; retrying the dbt phase also recovers |
 
 ## Backfill and recovery
 
