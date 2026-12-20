@@ -7,11 +7,10 @@ incremental delete+insert facts and eight analytical marts, then tests and recon
 synthetic.
 
 **Status:** Implemented and verified on GitHub-hosted CI with real PostgreSQL, Airflow, dbt and Streamlit.
-Acceptance, benchmark and screenshot evidence was collected at code commit
-`08351c15e10168efd714218bf1bcf74bf86cefa4` (CI run 50563049869 success). A follow-up commit sets dbt
-`threads: 1` after one CI run hit a PostgreSQL deadlock between concurrent `CREATE OR REPLACE VIEW` statements;
-the latest verified commit and run are recorded in the parent portfolio final verification report. All pipeline
-logic and results are otherwise unchanged.
+The final 1-thread benchmark evidence in `benchmarks/results_10000_orders.json` was collected at code commit
+`e56b7cd317c12b1343b822176d1c3d6183786ef5` (CI run 50564836122 success). dbt `threads: 1` serializes DDL after
+an earlier 2-thread run hit a PostgreSQL deadlock between concurrent `CREATE OR REPLACE VIEW` statements.
+The superseded 2-thread numbers (77.085 s / 69.025 s) are not the final configuration result.
 
 ## Business problem
 
@@ -205,23 +204,23 @@ items 267,700, payments 267,700, refunds 23,200; snapshot 33 versions, 31 curren
 ## Actual benchmark results
 
 GitHub-hosted Docker Compose runner (Linux x86_64, 4 CPUs, 15,982 MB RAM, Python 3.11.11, PostgreSQL 17.12,
-dbt Core 1.9.2), workload 10,000 orders seed 42 plus 1,078 incremental rows (1,000 new orders, 2,000 items,
-1,000 payments), 1 repetition, timings measured inside the Airflow container at code commit
-`08351c15e10168efd714218bf1bcf74bf86cefa4` (the JSON `environment.commit` field reads `unknown` because
-`SOURCE_COMMIT` was not forwarded to the container for that run; fixed by adding it to compose afterwards).
-The outputs were verified against the independent Python reference (`reconciliation.passed=true`, all 9 checks).
+dbt Core 1.9.2, dbt `threads: 1`), workload 10,000 orders seed 42 plus 1,078 incremental rows (1,000 new orders,
+2,000 items, 1,000 payments), 1 repetition, timings measured inside the Airflow container at code commit
+`e56b7cd317c12b1343b822176d1c3d6183786ef5` (CI run 50564836122); `environment.commit` matches that commit.
+The outputs were verified against the independent Python reference: all 9 benchmark assertions are true, and
+the repository reconciliation module has 4 staging-to-fact checks plus raw/staging reject reporting.
 
 | Measurement | Result |
 | --- | --- |
 | Initial raw rows loaded | 42,442 (10,300 orders raw rows, 20,200 order items, 10,200 payments, 1,428 returns) |
-| Full initial pipeline | 77.085 s total: raw load 7.507 s, staging+intermediate 4.989 s, snapshot+marts 10.119 s, dbt tests 54.470 s, dbt total 69.578 s |
-| Incremental batch raw rows loaded | 4,220 in 0.725 s (1,000 orders, 2,000 items, 1,000 payments inserted) |
-| Incremental pipeline | 69.025 s total: raw load 0.725 s, staging 3.586 s, snapshot+marts 6.369 s, dbt tests 58.345 s, dbt total 68.300 s |
+| Full initial pipeline | 104.962 s total: raw load 9.532 s, staging+intermediate 4.534 s, snapshot+marts 11.713 s, dbt tests 79.183 s, dbt total 95.430 s |
+| Incremental batch raw rows loaded | 4,220 in 0.930 s (1,000 orders, 2,000 items, 1,000 payments inserted) |
+| Incremental pipeline | 102.808 s total: raw load 0.930 s, staging 3.186 s, snapshot+marts 7.237 s, dbt tests 91.455 s, dbt total 101.878 s |
 | Rejected records (staging) | customers 5 of 206 (e.g. empty email), products 1 of 101, orders 330 of 11,330, order items 220 of 22,220, payments 220 of 11,220; regions 0/4, stores 0/10, returns 0/1,571 |
-| Query latency (5 iterations, median) | monthly revenue 4.061 ms; top products 10.421 ms; regional sales 5.753 ms; cohort retention 22.017 ms |
-| Query plan (monthly revenue) | Aggregate node, planning 0.262 ms, execution 4.512 ms, 2 actual rows, 309 shared hit blocks, 0 shared read blocks |
-| Backfill initial batch (replay) | raw load 0.008 s, dbt 68.346 s, total 68.354 s; fact_orders remained 11,000 |
-| Recovery replay incremental batch | raw load 0.002 s, dbt 68.264 s, total 68.266 s; fact_orders remained 11,000 |
+| Query latency (5 iterations, median) | monthly revenue 3.709 ms; top products 9.948 ms; regional sales 5.495 ms; cohort retention 22.455 ms |
+| Query plan (monthly revenue) | Aggregate node, planning 0.255 ms, execution 4.278 ms, 2 actual rows, 309 shared hit blocks, 0 shared read blocks |
+| Backfill initial batch (replay) | raw load 0.006 s, dbt 102.289 s, total 102.295 s; fact_orders remained 11,000 |
+| Recovery replay incremental batch | raw load 0.002 s, dbt 102.081 s, total 102.083 s; fact_orders remained 11,000 |
 | Idempotent reruns | true (counts identical after backfill and recovery) |
 
 dbt test duration dominates both pipelines because the benchmark runs the full test suite every phase. Full
@@ -267,8 +266,8 @@ JSON: `benchmarks/results_10000_orders.json`; method and limits in [docs/benchma
   run is not simulated here.
 - The SCD2 window join uses the customer version whose window contains `order_date`; late-arriving orders dated
   before a customer's first version would be excluded from facts unless the customer's history starts earlier.
-- The benchmark environment JSON in the verified run records commit `unknown` because `SOURCE_COMMIT` was not
-  forwarded to the container; the code commit verified is `08351c1` and compose now forwards it.
+- The final benchmark is one repetition with dbt `threads: 1`; the earlier 2-thread run is superseded and
+  its timings are not comparable as a performance regression or speedup claim.
 - `dbt source freshness` checks depend on `loaded_at_field` and warnings/errors configured in `sources.yml`;
   see `sources.yml`.
 - No monitoring stack (Prometheus/Grafana) is part of WarehouseFlow; DataGuard covers observability.

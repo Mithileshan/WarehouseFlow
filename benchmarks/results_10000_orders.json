@@ -6,7 +6,7 @@
   "incremental_orders": 1000,
   "repetitions": 1,
   "environment": {
-    "commit": "unknown",
+    "commit": "e56b7cd317c12b1343b822176d1c3d6183786ef5",
     "execution_environment": "docker-compose airflow container",
     "os": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.36",
     "cpu_count": 4,
@@ -23,20 +23,20 @@
     "raw_rows_loaded": 42442
   },
   "full_load": {
-    "raw_load_seconds": 7.507207120000004,
-    "dbt_staging_intermediate_seconds": 4.989,
-    "dbt_snapshot_and_marts_seconds": 10.119,
-    "dbt_tests_seconds": 54.47,
-    "dbt_total_seconds": 69.578,
-    "full_pipeline_seconds": 77.085
+    "raw_load_seconds": 9.531662368000013,
+    "dbt_staging_intermediate_seconds": 4.534,
+    "dbt_snapshot_and_marts_seconds": 11.713,
+    "dbt_tests_seconds": 79.183,
+    "dbt_total_seconds": 95.43,
+    "full_pipeline_seconds": 104.962
   },
   "incremental_load": {
-    "raw_load_seconds": 0.7254325879999897,
-    "dbt_staging_intermediate_seconds": 3.586,
-    "dbt_snapshot_and_marts_seconds": 6.369,
-    "dbt_tests_seconds": 58.345,
-    "dbt_total_seconds": 68.3,
-    "incremental_pipeline_seconds": 69.025,
+    "raw_load_seconds": 0.9300660769999922,
+    "dbt_staging_intermediate_seconds": 3.186,
+    "dbt_snapshot_and_marts_seconds": 7.237,
+    "dbt_tests_seconds": 91.455,
+    "dbt_total_seconds": 101.878,
+    "incremental_pipeline_seconds": 102.808,
     "orders_inserted": 1000,
     "payments_inserted": 1000,
     "items_inserted": 2000,
@@ -129,33 +129,33 @@
   "query_latency": {
     "monthly_revenue": {
       "iterations": 5,
-      "median_ms": 4.061,
-      "min_ms": 4.044,
-      "max_ms": 4.719
+      "median_ms": 3.709,
+      "min_ms": 3.666,
+      "max_ms": 4.333
     },
     "top_products": {
       "iterations": 5,
-      "median_ms": 10.421,
-      "min_ms": 10.348,
-      "max_ms": 11.946
+      "median_ms": 9.948,
+      "min_ms": 9.875,
+      "max_ms": 11.457
     },
     "regional_sales": {
       "iterations": 5,
-      "median_ms": 5.753,
-      "min_ms": 5.684,
-      "max_ms": 6.03
+      "median_ms": 5.495,
+      "min_ms": 5.23,
+      "max_ms": 5.563
     },
     "cohort_retention": {
       "iterations": 5,
-      "median_ms": 22.017,
-      "min_ms": 21.856,
-      "max_ms": 23.203
+      "median_ms": 22.455,
+      "min_ms": 21.599,
+      "max_ms": 26.253
     }
   },
   "query_plan": {
     "query": "SELECT revenue_month, gross_revenue_cents, refund_cents, net_revenue_cents FROM marts.mart_monthly_revenue ORDER BY revenue_month",
-    "planning_time_ms": 0.262,
-    "execution_time_ms": 4.512,
+    "planning_time_ms": 0.255,
+    "execution_time_ms": 4.278,
     "top_node_type": "Aggregate",
     "plan_rows": 40,
     "actual_rows": 2,
@@ -163,21 +163,21 @@
     "shared_read_blocks": 0
   },
   "backfill_initial_batch": {
-    "raw_load_seconds": 0.008182014999988496,
-    "dbt_staging_intermediate_seconds": 3.566,
-    "dbt_snapshot_and_marts_seconds": 6.298,
-    "dbt_tests_seconds": 58.482,
-    "dbt_total_seconds": 68.346,
-    "total_seconds": 68.354,
+    "raw_load_seconds": 0.005992313999968246,
+    "dbt_staging_intermediate_seconds": 3.37,
+    "dbt_snapshot_and_marts_seconds": 7.44,
+    "dbt_tests_seconds": 91.479,
+    "dbt_total_seconds": 102.289,
+    "total_seconds": 102.295,
     "orders_after": 11000
   },
   "recovery_replay_incremental_batch": {
-    "raw_load_seconds": 0.0024410469999907036,
-    "dbt_staging_intermediate_seconds": 3.667,
-    "dbt_snapshot_and_marts_seconds": 6.314,
-    "dbt_tests_seconds": 58.283,
-    "dbt_total_seconds": 68.264,
-    "total_seconds": 68.266,
+    "raw_load_seconds": 0.0021319160000530246,
+    "dbt_staging_intermediate_seconds": 3.294,
+    "dbt_snapshot_and_marts_seconds": 7.288,
+    "dbt_tests_seconds": 91.499,
+    "dbt_total_seconds": 102.081,
+    "total_seconds": 102.083,
     "orders_after": 11000
   },
   "idempotent_reruns": true,
