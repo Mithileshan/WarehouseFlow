@@ -1,0 +1,191 @@
+{
+  "project": "WarehouseFlow",
+  "synthetic_data": true,
+  "dataset_seed": 42,
+  "workload_size_orders": 10000,
+  "incremental_orders": 1000,
+  "repetitions": 1,
+  "environment": {
+    "commit": "unknown",
+    "execution_environment": "docker-compose airflow container",
+    "os": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.36",
+    "cpu_count": 4,
+    "memory_mb": 15982,
+    "python": "3.11.11",
+    "dbt": "Core:",
+    "postgres": "PostgreSQL 17.12 on x86_64-pc-linux-musl"
+  },
+  "source_record_counts": {
+    "orders_raw_rows": 10300,
+    "order_items_raw_rows": 20200,
+    "payments_raw_rows": 10200,
+    "returns_raw_rows": 1428,
+    "raw_rows_loaded": 42442
+  },
+  "full_load": {
+    "raw_load_seconds": 7.507207120000004,
+    "dbt_staging_intermediate_seconds": 4.989,
+    "dbt_snapshot_and_marts_seconds": 10.119,
+    "dbt_tests_seconds": 54.47,
+    "dbt_total_seconds": 69.578,
+    "full_pipeline_seconds": 77.085
+  },
+  "incremental_load": {
+    "raw_load_seconds": 0.7254325879999897,
+    "dbt_staging_intermediate_seconds": 3.586,
+    "dbt_snapshot_and_marts_seconds": 6.369,
+    "dbt_tests_seconds": 58.345,
+    "dbt_total_seconds": 68.3,
+    "incremental_pipeline_seconds": 69.025,
+    "orders_inserted": 1000,
+    "payments_inserted": 1000,
+    "items_inserted": 2000,
+    "raw_rows_loaded": 4220
+  },
+  "rejected_records": {
+    "regions": {
+      "raw": 4,
+      "staged": 4,
+      "rejected": 0
+    },
+    "stores": {
+      "raw": 10,
+      "staged": 10,
+      "rejected": 0
+    },
+    "customers": {
+      "raw": 206,
+      "staged": 201,
+      "rejected": 5
+    },
+    "products": {
+      "raw": 101,
+      "staged": 100,
+      "rejected": 1
+    },
+    "orders": {
+      "raw": 11330,
+      "staged": 11000,
+      "rejected": 330
+    },
+    "order_items": {
+      "raw": 22220,
+      "staged": 22000,
+      "rejected": 220
+    },
+    "payments": {
+      "raw": 11220,
+      "staged": 11000,
+      "rejected": 220
+    },
+    "returns": {
+      "raw": 1571,
+      "staged": 1571,
+      "rejected": 0
+    }
+  },
+  "reconciliation": {
+    "passed": true,
+    "checks": {
+      "fact_orders": true,
+      "fact_order_items": true,
+      "fact_payments": true,
+      "fact_returns": true,
+      "daily_revenue_totals": true,
+      "average_order_value": true,
+      "repeat_purchase_rate": true,
+      "regional_net_revenue": true,
+      "all_passed": true
+    },
+    "expected_staged_counts": {
+      "regions": 4,
+      "stores": 10,
+      "customers": 201,
+      "products": 100,
+      "orders": 11000,
+      "order_items": 22000,
+      "payments": 11000,
+      "returns": 1571
+    },
+    "expected_facts": {
+      "orders": {
+        "count": 11000,
+        "order_total_cents": 161826000
+      },
+      "order_items": {
+        "count": 22000,
+        "line_total_cents": 161826000
+      },
+      "payments": {
+        "count": 11000,
+        "amount_cents": 161826000
+      },
+      "returns": {
+        "count": 1571,
+        "refund_amount_cents": 11573600
+      }
+    }
+  },
+  "query_latency": {
+    "monthly_revenue": {
+      "iterations": 5,
+      "median_ms": 4.061,
+      "min_ms": 4.044,
+      "max_ms": 4.719
+    },
+    "top_products": {
+      "iterations": 5,
+      "median_ms": 10.421,
+      "min_ms": 10.348,
+      "max_ms": 11.946
+    },
+    "regional_sales": {
+      "iterations": 5,
+      "median_ms": 5.753,
+      "min_ms": 5.684,
+      "max_ms": 6.03
+    },
+    "cohort_retention": {
+      "iterations": 5,
+      "median_ms": 22.017,
+      "min_ms": 21.856,
+      "max_ms": 23.203
+    }
+  },
+  "query_plan": {
+    "query": "SELECT revenue_month, gross_revenue_cents, refund_cents, net_revenue_cents FROM marts.mart_monthly_revenue ORDER BY revenue_month",
+    "planning_time_ms": 0.262,
+    "execution_time_ms": 4.512,
+    "top_node_type": "Aggregate",
+    "plan_rows": 40,
+    "actual_rows": 2,
+    "shared_hit_blocks": 309,
+    "shared_read_blocks": 0
+  },
+  "backfill_initial_batch": {
+    "raw_load_seconds": 0.008182014999988496,
+    "dbt_staging_intermediate_seconds": 3.566,
+    "dbt_snapshot_and_marts_seconds": 6.298,
+    "dbt_tests_seconds": 58.482,
+    "dbt_total_seconds": 68.346,
+    "total_seconds": 68.354,
+    "orders_after": 11000
+  },
+  "recovery_replay_incremental_batch": {
+    "raw_load_seconds": 0.0024410469999907036,
+    "dbt_staging_intermediate_seconds": 3.667,
+    "dbt_snapshot_and_marts_seconds": 6.314,
+    "dbt_tests_seconds": 58.283,
+    "dbt_total_seconds": 68.264,
+    "total_seconds": 68.266,
+    "orders_after": 11000
+  },
+  "idempotent_reruns": true,
+  "limitations": [
+    "Synthetic data only; not production-scale or real customer data.",
+    "Single PostgreSQL container, LocalExecutor Airflow, single run per size; no concurrency repetitions.",
+    "Only the 10,000-order workload was measured on this runner; 50,000/100,000 are supported by the generator CLI but were not executed.",
+    "No query optimization percentage is claimed; plans and latencies are recorded as measured without before/after index changes.",
+    "Backfill/recovery durations measure idempotent replay of already loaded batches; crash recovery during a partially executed dbt run is not measured here."
+  ]
+}

@@ -16,6 +16,7 @@ x-airflow-env: &airflow-env
   DB_PASSWORD: warehouse
   EVIDENCE_DIR: /opt/airflow/evidence
   PYTHONPATH: /opt/airflow/project
+  SOURCE_COMMIT: ${SOURCE_COMMIT:-unknown}
 
 x-airflow-service: &airflow-service
   image: warehouseflow:local
