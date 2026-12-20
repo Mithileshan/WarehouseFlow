@@ -328,7 +328,7 @@ def _benchmark_incremental(batch_id, seed, new_orders):
             "segment": "Enterprise" if index % 2 else "Mid", "updated_at": UPDATED,
         })
     new_customer = {"customer_id": "c201", "name": "Customer 201", "email": "c201@example.test",
-                    "region_id": "r1", "segment": "SMB", "updated_at": UPDATED}
+                    "region_id": "r1", "segment": "SMB", "updated_at": BASE}
     customers.append(new_customer)
     products = [{"product_id": "p001", "name": "Product 001", "category": "Audio",
                  "unit_price_cents": 1800, "updated_at": UPDATED}]
