@@ -68,7 +68,7 @@ def dbt_phase(timings):
         run_dbt("run --select staging intermediate"), 3
     )
     timings["dbt_snapshot_and_marts_seconds"] = round(
-        run_dbt("build --select snap_customers path:marts"), 3
+        run_dbt("build --select snap_customers path:models/marts"), 3
     )
     timings["dbt_tests_seconds"] = round(run_dbt("test"), 3)
     timings["dbt_total_seconds"] = round(
