@@ -1,7 +1,7 @@
 FROM apache/airflow:2.10.5-python3.11
 
 COPY requirements.txt /tmp/requirements.txt
-RUN pip install --no-cache-dir --user -r /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
 COPY --chown=airflow:root airflow/dags /opt/airflow/dags
 COPY --chown=airflow:root dbt /opt/airflow/project/dbt
