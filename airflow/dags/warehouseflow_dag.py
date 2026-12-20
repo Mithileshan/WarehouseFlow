@@ -101,7 +101,7 @@ with DAG(
     )
     dbt_marts = BashOperator(
         task_id="dbt_snapshot_and_marts",
-        bash_command=dbt_command("build --select snap_customers path:marts"),
+        bash_command=dbt_command("build --select snap_customers path:models/marts"),
         execution_timeout=timedelta(minutes=15),
     )
     dbt_tests = BashOperator(
