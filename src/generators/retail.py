@@ -380,10 +380,6 @@ def _benchmark_incremental(batch_id, seed, new_orders):
                             "return_date": _add_days(order_date, 3),
                             "refund_amount_cents": str(int(first["quantity"]) * int(first["unit_price_cents"]))})
             return_counter += 1
-    # Late-arriving return for an existing January order.
-    orders.append({"order_id": "o00007", "customer_id": "c007", "store_id": "s07",
-                   "order_date": "2026-01-02T10:00:00Z", "status": "completed",
-                   "order_total_cents": "0", "updated_at": "2026-01-02T10:00:00Z"})
     return {
         "customers": customers, "products": products, "orders": orders,
         "order_items": items, "payments": payments, "returns": returns,
